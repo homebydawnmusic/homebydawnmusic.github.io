@@ -1,15 +1,15 @@
-import { Show } from "@chakra-ui/react";
+import { Button, HStack } from "@chakra-ui/react";
 import React from "react";
-import { DesktopNavbar } from "./DesktopNavbar";
-import { MobileNavbar } from "./MobileNavbar";
+import HomeByDawnLogo from "../../assets/HomeByDawn-Logotype_W.svg";
 
 export const Navbar: React.FC = () => (
-  <>
-    <Show above="md">
-      <DesktopNavbar />
-    </Show>
-    <Show below="md">
-      <MobileNavbar />
-    </Show>
-  </>
+  <HStack px="8vw" py="2" justifyContent="space-between">
+    <img src={HomeByDawnLogo} alt="Home By Dawn" width={192} />
+    <HStack>
+      <Button>Shows</Button>
+      <Button>Music</Button>
+      <Button>Live</Button>
+      <Button>Contact</Button>
+    </HStack>
+  </HStack>
 );
