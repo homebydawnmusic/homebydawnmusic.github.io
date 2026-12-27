@@ -9,11 +9,7 @@ import { Section } from "./Section";
 export const ContactSection: React.FC = () => (
   <Section
     sectionId="contact"
-    title={
-      <InViewAnimation index={0}>
-        <img src={HomeByDawnLogo} alt="Home By Dawn" width={256} />
-      </InViewAnimation>
-    }
+    title={<img src={HomeByDawnLogo} alt="Home By Dawn" width={256} />}
   >
     <HStack gap="12" alignItems="start">
       <InViewAnimation index={1}>
