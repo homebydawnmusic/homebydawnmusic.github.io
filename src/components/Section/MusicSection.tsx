@@ -2,6 +2,7 @@ import { Box, HStack } from "@chakra-ui/react";
 import React from "react";
 import ReactPlayer from "react-player/soundcloud";
 import { Spotify } from "react-spotify-embed";
+import { InViewAnimation } from "../common/InViewAnimation";
 import { Section } from "./Section";
 
 const SPOTIFY_URL =
@@ -13,11 +14,13 @@ export const MusicSection: React.FC = () => {
   return (
     <Section sectionId="music" title="Music">
       <HStack gap="12">
-        <Box>
+        <InViewAnimation index={1}>
           <Spotify link={SPOTIFY_URL} />
-        </Box>
-        <Box w="100%" maxWidth="breakpoint-sm">
-          <ReactPlayer url={SOUNDCLOUD_URL} height={"380px"} width={"100%"} />
+        </InViewAnimation>
+        <Box w="100%" maxWidth="breakpoint-md">
+          <InViewAnimation index={2}>
+            <ReactPlayer url={SOUNDCLOUD_URL} height={"380px"} width={"100%"} />
+          </InViewAnimation>
         </Box>
       </HStack>
     </Section>
