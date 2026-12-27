@@ -19,7 +19,7 @@ export const InViewAnimation: React.FC<InViewAnimationProps> = ({
       ref={ref}
       opacity={0}
       animationName={inView ? "fade-in, slide-from-bottom" : "none"}
-      animationDuration="800ms"
+      animationDuration="600ms"
       animationDelay={delay}
       animationFillMode="both"
     >
