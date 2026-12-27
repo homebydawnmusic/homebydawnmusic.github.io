@@ -2,6 +2,7 @@ import { Box, Image } from "@chakra-ui/react";
 import React from "react";
 import HeroImageDesktop from "../../assets/hero-1920x1080.png";
 import Logo from "../../assets/logotype-w.svg";
+import { InViewAnimation } from "../common/InViewAnimation";
 
 export const Hero: React.FC = () => (
   <section id="home">
@@ -9,6 +10,7 @@ export const Hero: React.FC = () => (
       backgroundImage={`linear-gradient( rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2) ),url(${HeroImageDesktop})`}
       backgroundSize="cover"
       backgroundPosition="center"
+      animation="fade-in 600ms ease-out forwards"
       position="relative"
       top="0"
       h="95vh"
@@ -17,7 +19,9 @@ export const Hero: React.FC = () => (
       alignItems="start"
       p="40"
     >
-      <Image src={Logo} w="70vw" />
+      <InViewAnimation index={1}>
+        <Image src={Logo} w="70vw" />
+      </InViewAnimation>
     </Box>
   </section>
 );
