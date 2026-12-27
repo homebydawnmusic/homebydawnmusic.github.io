@@ -1,6 +1,6 @@
 import { HStack, Link, Text, VStack } from "@chakra-ui/react";
 import React from "react";
-import HomeByDawnLogo from "../../assets/HomeByDawn-Logotype_W.svg";
+import HomeByDawnLogo from "../../assets/logotype-w.svg";
 import { Section } from "./Section";
 
 export const ContactSection: React.FC = () => (
