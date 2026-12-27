@@ -1,7 +1,8 @@
-import { Box, HStack } from "@chakra-ui/react";
+import { Show } from "@chakra-ui/react";
 import React from "react";
-import { HeaderText } from "../common/HeaderText";
-import { InViewAnimation } from "../common/InViewAnimation";
+import { useIsMobile } from "../../hooks/useIsMobile";
+import { DesktopSection } from "./DesktopSection";
+import { MobileSection } from "./MobileSection";
 
 export interface SectionProps {
   sectionId: string;
@@ -9,23 +10,17 @@ export interface SectionProps {
   children: React.ReactNode;
 }
 
-export const Section: React.FC<SectionProps> = ({
-  sectionId,
-  title,
-  children,
-}) => (
-  <section id={sectionId}>
-    <HStack p="8vh 8vw" alignItems="start">
-      <Box w="25%" pr="12">
-        <InViewAnimation index={0}>
-          {typeof title === "string" ? (
-            <HeaderText text={title} />
-          ) : (
-            <>{title}</>
-          )}
-        </InViewAnimation>
-      </Box>
-      <Box w="75%">{children}</Box>
-    </HStack>
-  </section>
-);
+export const Section: React.FC<SectionProps> = (props) => {
+  const isMobile = useIsMobile();
+
+  return (
+    <>
+      <Show when={!isMobile}>
+        <DesktopSection {...props} />
+      </Show>
+      <Show when={isMobile}>
+        <MobileSection {...props} />
+      </Show>
+    </>
+  );
+};
