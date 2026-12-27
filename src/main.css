@@ -1,0 +1,8 @@
+:root {
+  --bg-color: #120800;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-color);
+}

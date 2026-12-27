@@ -26,8 +26,8 @@ export const ShowsSection: React.FC = () => {
       <a
         className="bit-widget-initializer"
         data-artist-name="id_15644703"
-        data-background-color="rgba(216,157,41,1)"
-        data-separator-color="rgba(17,17,19,1)"
+        data-background-color="var(--bg-color)"
+        data-separator-color="#6c2710"
         data-text-color="rgba(255,255,255,1)"
         data-font="Helvetica"
         data-button-label-capitalization="capitalize"

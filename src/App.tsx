@@ -10,7 +10,7 @@ import { SectionSeparator } from "./components/common/SectionSeparator";
 
 function App() {
   return (
-    <Box backgroundColor="orange.950">
+    <Box>
       <Navbar />
       <Hero />
       <ShowsSection />

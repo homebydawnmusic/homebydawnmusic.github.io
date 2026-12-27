@@ -1,0 +1,34 @@
+:root {
+  --navbar-animation-start: 64px;
+  --navbar-animation-end: 96px;
+}
+
+.navbar {
+  animation: navbar-animate linear forwards;
+  animation-timeline: scroll();
+  animation-range: var(--navbar-animation-start) var(--navbar-animation-end);
+}
+
+@keyframes navbar-animate {
+  from {
+    background-color: transparent;
+  }
+  to {
+    background-color: var(--bg-color);
+  }
+}
+
+.navbar-logo {
+  animation: navbar-logo-animate linear forwards;
+  animation-timeline: scroll();
+  animation-range: var(--navbar-animation-start) var(--navbar-animation-end);
+}
+
+@keyframes navbar-logo-animate {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 100;
+  }
+}
