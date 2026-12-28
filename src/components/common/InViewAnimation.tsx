@@ -16,6 +16,8 @@ export const InViewAnimation: React.FC<InViewAnimationProps> = ({
 
   return (
     <Box
+      w="100%"
+      h="100%"
       ref={ref}
       opacity={0}
       animationName={inView ? "fade-in, slide-from-bottom" : "none"}
