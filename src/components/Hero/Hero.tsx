@@ -9,11 +9,8 @@ export const Hero: React.FC = () => {
 
   return (
     <section id="home">
-      <Show when={isMobile}>
+      <Show when={isMobile} fallback={<DesktopHero />}>
         <MobileHero />
-      </Show>
-      <Show when={!isMobile}>
-        <DesktopHero />
       </Show>
     </section>
   );

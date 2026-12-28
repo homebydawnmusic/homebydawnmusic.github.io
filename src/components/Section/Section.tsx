@@ -15,10 +15,7 @@ export const Section: React.FC<SectionProps> = (props) => {
 
   return (
     <section id={props.sectionId}>
-      <Show when={!isMobile}>
-        <DesktopSection {...props} />
-      </Show>
-      <Show when={isMobile}>
+      <Show when={isMobile} fallback={<DesktopSection {...props} />}>
         <MobileSection {...props} />
       </Show>
     </section>

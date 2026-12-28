@@ -1,6 +1,14 @@
 import { Box, HStack, Image, VStack } from "@chakra-ui/react";
 import React from "react";
 import HomeByDawnLogo from "../../assets/logotype-w.svg";
+import {
+  APPLE_MUSIC_URL,
+  INSTAGRAM_URL,
+  SOUNDCLOUD_URL,
+  SPOTIFY_URL,
+  TIKTOK_URL,
+  YOUTUBE_URL,
+} from "../../constants";
 import { useIsMobile } from "../../hooks/useIsMobile";
 import { HeaderText } from "../common/HeaderText";
 import { InViewAnimation } from "../common/InViewAnimation";
@@ -29,13 +37,13 @@ export const ContactSection: React.FC = () => {
       <InViewAnimation index={2}>
         <VStack alignItems="start">
           <HeaderText text="Listen" />
-          <StyledLink href="https://open.spotify.com/artist/6g747HiZMhVxVcQS1t8LI4?si=RI_x14NmTHqC4Z0G_KDJdQ">
+          <StyledLink href={SPOTIFY_URL} isExternal>
             Spotify
           </StyledLink>
-          <StyledLink href="https://music.apple.com/us/artist/home-by-dawn/1622189463">
+          <StyledLink href={APPLE_MUSIC_URL} isExternal>
             Apple Music
           </StyledLink>
-          <StyledLink href="https://soundcloud.com/homebydawnmusic">
+          <StyledLink href={SOUNDCLOUD_URL} isExternal>
             SoundCloud
           </StyledLink>
         </VStack>
@@ -48,13 +56,13 @@ export const ContactSection: React.FC = () => {
       <InViewAnimation index={3}>
         <VStack alignItems="start">
           <HeaderText text="Follow" />
-          <StyledLink href="https://www.instagram.com/homebydawnmusic/">
+          <StyledLink href={INSTAGRAM_URL} isExternal>
             Instagram
           </StyledLink>
-          <StyledLink href="https://www.tiktok.com/@homebydawnmusic">
+          <StyledLink href={TIKTOK_URL} isExternal>
             TikTok
           </StyledLink>
-          <StyledLink href="https://www.youtube.com/@homebydawnmusic">
+          <StyledLink href={YOUTUBE_URL} isExternal>
             YouTube
           </StyledLink>
         </VStack>
