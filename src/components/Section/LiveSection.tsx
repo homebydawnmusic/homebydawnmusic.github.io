@@ -9,7 +9,7 @@ export const LiveSection: React.FC = () => (
   <Section sectionId="live" title="Live Sets">
     <InViewAnimation index={1}>
       <VStack alignItems="start" gap="4">
-        <Box w="512px">
+        <Box w="100%" maxWidth="lg">
           <LiteYouTubeEmbed
             id="7RB7qytaCWQ"
             title="Home By Dawn for KAYA! @ F8 San Francisco 2026"
