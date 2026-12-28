@@ -12,12 +12,12 @@ export const MobileHero: React.FC = () => (
     animation="fade-in 600ms ease-out forwards"
     position="relative"
     top="0"
-    h="80vh"
+    h="95vh"
     display="flex"
     justifyContent="center"
     alignItems="start"
-    px="12"
-    py="44"
+    px="8"
+    py="40"
   >
     <InViewAnimation index={1}>
       <Image src={Logo} />
