@@ -20,7 +20,7 @@ export const MobileHero: React.FC = () => (
     py="40"
   >
     <InViewAnimation index={1}>
-      <Image src={Logo} />
+      <Image src={Logo} alt="Home By Dawn" />
     </InViewAnimation>
   </Box>
 );

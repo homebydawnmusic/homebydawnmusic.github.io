@@ -19,7 +19,7 @@ export const DesktopHero: React.FC = () => (
     p="40"
   >
     <InViewAnimation index={1}>
-      <Image src={Logo} w="70vw" />
+      <Image src={Logo} w="70vw" alt="Home By Dawn"/>
     </InViewAnimation>
   </Box>
 );
