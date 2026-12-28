@@ -14,13 +14,13 @@ export const Section: React.FC<SectionProps> = (props) => {
   const isMobile = useIsMobile();
 
   return (
-    <>
+    <section id={props.sectionId}>
       <Show when={!isMobile}>
         <DesktopSection {...props} />
       </Show>
       <Show when={isMobile}>
         <MobileSection {...props} />
       </Show>
-    </>
+    </section>
   );
 };

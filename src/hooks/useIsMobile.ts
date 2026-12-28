@@ -1,5 +1,3 @@
 import { useBreakpointValue } from "@chakra-ui/react";
 
-export const useIsMobile = () => {
-  return !useBreakpointValue({ base: false, md: true });
-};
+export const useIsMobile = () => !useBreakpointValue({ base: false, md: true });
