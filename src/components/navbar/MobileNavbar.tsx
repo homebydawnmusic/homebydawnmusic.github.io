@@ -9,7 +9,7 @@ import {
   Portal,
   VStack,
 } from "@chakra-ui/react";
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { BsAppleMusic } from "react-icons/bs";
 import {
   FaInstagram,
@@ -31,72 +31,21 @@ import {
 import { IconLink } from "../common/IconLink";
 import { InViewAnimation } from "../common/InViewAnimation";
 import { SectionSeparator } from "../common/SectionSeparator";
-import "./Navbar.css";
 import { Navlink } from "./Navlink";
 
 export const MobileNavbar: React.FC = () => {
   const [open, setOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
 
-  const navLinks = useMemo(
-    () => [
-      <Navlink
-        href="#shows"
-        text="Shows"
-        size="2xl"
-        onClick={() => handleNavigate("#shows")}
-      />,
-      <Navlink
-        href="#music"
-        text="Music"
-        size="2xl"
-        onClick={() => handleNavigate("#music")}
-      />,
-      <Navlink
-        href="#live"
-        text="Live"
-        size="2xl"
-        onClick={() => handleNavigate("#live")}
-      />,
-      <Navlink
-        href="#contact"
-        text="Contact"
-        size="2xl"
-        onClick={() => handleNavigate("#contact")}
-      />,
-    ],
-    [],
-  );
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 64);
+    };
 
-  const iconLinks: [React.JSX.Element, string][] = useMemo(
-    () => [
-      [<FaSpotify />, SPOTIFY_URL],
-      [<BsAppleMusic />, APPLE_MUSIC_URL],
-      [<FaSoundcloud />, SOUNDCLOUD_URL],
-      [<FaInstagram />, INSTAGRAM_URL],
-      [<FaTiktok />, TIKTOK_URL],
-      [<FaYoutube />, YOUTUBE_URL],
-    ],
-    [],
-  );
-
-  const NavbarLogo = useMemo(
-    () => (
-      <InViewAnimation index={0}>
-        <Link href="#home">
-          <Box paddingTop="2">
-            <Image
-              className="navbar-logo"
-              src={Logo}
-              alt="Home By Dawn"
-              width={192}
-              opacity="0"
-            />
-          </Box>
-        </Link>
-      </InViewAnimation>
-    ),
-    [],
-  );
+    handleScroll(); // Check initial scroll position on mount
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const handleNavigate = (sectionId: string) => {
     setOpen(false);
@@ -108,9 +57,60 @@ export const MobileNavbar: React.FC = () => {
     }, 100);
   };
 
+  const navLinks = [
+    <Navlink
+      href="#shows"
+      text="Shows"
+      size="2xl"
+      onClick={() => handleNavigate("shows")}
+    />,
+    <Navlink
+      href="#music"
+      text="Music"
+      size="2xl"
+      onClick={() => handleNavigate("music")}
+    />,
+    <Navlink
+      href="#live"
+      text="Live"
+      size="2xl"
+      onClick={() => handleNavigate("live")}
+    />,
+    <Navlink
+      href="#contact"
+      text="Contact"
+      size="2xl"
+      onClick={() => handleNavigate("contact")}
+    />,
+  ];
+
+  const iconLinks: [React.JSX.Element, string][] = [
+    [<FaSpotify />, SPOTIFY_URL],
+    [<BsAppleMusic />, APPLE_MUSIC_URL],
+    [<FaSoundcloud />, SOUNDCLOUD_URL],
+    [<FaInstagram />, INSTAGRAM_URL],
+    [<FaTiktok />, TIKTOK_URL],
+    [<FaYoutube />, YOUTUBE_URL],
+  ];
+
+  const renderLogo = (opacity: number) => (
+    <InViewAnimation index={0}>
+      <Link href="#home">
+        <Box paddingTop="2">
+          <Image
+            src={Logo}
+            alt="Home By Dawn"
+            width={192}
+            opacity={opacity}
+            transition="opacity 250ms ease"
+          />
+        </Box>
+      </Link>
+    </InViewAnimation>
+  );
+
   return (
     <HStack
-      className="navbar"
       px="8"
       py="4"
       justifyContent="space-between"
@@ -119,8 +119,10 @@ export const MobileNavbar: React.FC = () => {
       left="0"
       zIndex="10"
       w="100%"
+      bg={isScrolled ? "var(--bg-color)" : "transparent"}
+      transition="background-color 250ms ease"
     >
-      {NavbarLogo}
+      {renderLogo(isScrolled ? 1 : 0)}
       <Dialog.Root
         size="full"
         motionPreset="slide-in-bottom"
@@ -145,7 +147,7 @@ export const MobileNavbar: React.FC = () => {
           <Dialog.Positioner>
             <Dialog.Content bg="var(--bg-color)">
               <Dialog.Header px="8" py="4">
-                {NavbarLogo}
+                {renderLogo(1)}
               </Dialog.Header>
               <Dialog.Body display="flex" flexDirection="column" px="8">
                 <VStack flex="1" justify="center" gap="8">

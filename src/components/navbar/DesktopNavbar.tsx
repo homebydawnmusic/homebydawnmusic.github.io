@@ -2,7 +2,7 @@ import { Box, HStack, Image, Link } from "@chakra-ui/react";
 import React from "react";
 import Logo from "../../assets/logotype-w.svg";
 import { InViewAnimation } from "../common/InViewAnimation";
-import "./Navbar.css";
+import "./DesktopNavbar.css";
 import { Navlink } from "./Navlink";
 
 export const DesktopNavbar: React.FC = () => {
