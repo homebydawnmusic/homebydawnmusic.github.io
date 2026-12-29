@@ -1,7 +1,7 @@
-import { Box } from "@chakra-ui/react";
 import { Footer } from "./components/Footer/Footer";
 import { Hero } from "./components/Hero/Hero";
 import { Navbar } from "./components/Navbar/Navbar";
+import { PageLoader } from "./components/PageLoader/PageLoader";
 import { ContactSection } from "./components/Section/ContactSection";
 import { LiveSection } from "./components/Section/LiveSection";
 import { MusicSection } from "./components/Section/MusicSection";
@@ -10,7 +10,7 @@ import { SectionSeparator } from "./components/common/SectionSeparator";
 
 function App() {
   return (
-    <Box>
+    <PageLoader>
       <Navbar />
       <Hero />
       <ShowsSection />
@@ -22,7 +22,7 @@ function App() {
       <ContactSection />
       <SectionSeparator length="8vw" />
       <Footer />
-    </Box>
+    </PageLoader>
   );
 }
 

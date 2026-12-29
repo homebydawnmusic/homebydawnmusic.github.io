@@ -1,4 +1,4 @@
-import { Box, Image } from "@chakra-ui/react";
+import { Box, Center, Image } from "@chakra-ui/react";
 import React from "react";
 import HeroImage from "../../assets/hero-1920x1080.jpg";
 import Logo from "../../assets/logotype-w.svg";
@@ -19,7 +19,9 @@ export const DesktopHero: React.FC = () => (
     p="40"
   >
     <InViewAnimation index={1}>
-      <Image src={Logo} w="70vw" alt="Home By Dawn"/>
+      <Center>
+        <Image src={Logo} w="70vw" alt="Home By Dawn" />
+      </Center>
     </InViewAnimation>
   </Box>
 );
