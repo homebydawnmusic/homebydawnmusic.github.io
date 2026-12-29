@@ -42,7 +42,7 @@ export const AboutSection: React.FC = () => {
           win both {renderSpanText("Dabin's Community DJ contest")} and{" "}
           {renderSpanText("Insomniac's Discovery Project")}, allowing him to
           perform at {renderSpanText("Stay In Bloom")} and{" "}
-          {renderSpanText("Project Glow")} music festivals.
+          {renderSpanText("Project GLOW")} music festivals.
         </Text>
       </InViewAnimation>
       <InViewAnimation index={isMobile ? 0 : 4}>
