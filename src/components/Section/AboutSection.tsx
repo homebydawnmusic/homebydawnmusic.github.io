@@ -15,7 +15,7 @@ export const AboutSection: React.FC = () => {
   );
 
   const image = (
-    <InViewAnimation index={isMobile ? 0 : 1}>
+    <InViewAnimation index={1}>
       <Image src={AboutImage} alt="Home By Dawn" />
     </InViewAnimation>
   );

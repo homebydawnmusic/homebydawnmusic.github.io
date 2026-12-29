@@ -34,7 +34,7 @@ export const ContactSection: React.FC = () => {
 
   const listen = (
     <Box flex="1">
-      <InViewAnimation index={2}>
+      <InViewAnimation index={isMobile ? 1 : 2}>
         <VStack alignItems="start">
           <HeaderText text="Listen" />
           <StyledLink href={SPOTIFY_URL} isExternal>
@@ -53,7 +53,7 @@ export const ContactSection: React.FC = () => {
 
   const follow = (
     <Box flex="1">
-      <InViewAnimation index={3}>
+      <InViewAnimation index={isMobile ? 2 : 3}>
         <VStack alignItems="start">
           <HeaderText text="Follow" />
           <StyledLink href={INSTAGRAM_URL} isExternal>

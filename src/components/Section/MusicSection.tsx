@@ -64,7 +64,7 @@ export const MusicSection: React.FC = () => {
 
   const MobileSoundCloud = (
     <Box w="100%">
-      <InViewAnimation index={2}>
+      <InViewAnimation index={1}>
         <ReactPlayer
           url={SOUNDCLOUD_URL}
           height={DESKTOP_WIDGET_HEIGHT}
