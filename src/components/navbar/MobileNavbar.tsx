@@ -77,6 +77,12 @@ export const MobileNavbar: React.FC = () => {
       onClick={() => handleNavigate("live")}
     />,
     <Navlink
+      href="#about"
+      text="About"
+      size="2xl"
+      onClick={() => handleNavigate("about")}
+    />,
+    <Navlink
       href="#contact"
       text="Contact"
       size="2xl"

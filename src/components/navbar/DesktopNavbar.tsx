@@ -10,6 +10,7 @@ export const DesktopNavbar: React.FC = () => {
     <Navlink href="#shows" text="Shows" />,
     <Navlink href="#music" text="Music" />,
     <Navlink href="#live" text="Live" />,
+    <Navlink href="#about" text="About" />,
     <Navlink href="#contact" text="Contact" />,
   ];
 
